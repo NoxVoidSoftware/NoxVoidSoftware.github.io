@@ -114,7 +114,8 @@ function siteHeader(active) {
             <li><a href="index.html#products"${cls('cloud')}>Cloud Apps</a></li>
             <li><a href="index.html#atlassian"${cls('jira')}>Jira Apps</a></li>
             <li><a href="blog.html"${cls('blog')}>Blog</a></li>
-            <li><a href="index.html#contact" class="btn btn-sm btn-outline">Contact</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#contact" class="btn btn-sm btn-outline">Contact Us</a></li>
           </ul>
         </nav>
       </div>

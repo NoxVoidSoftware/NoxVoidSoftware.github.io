@@ -253,9 +253,11 @@ for (const art of articles) {
         </a>
         <nav class="site-nav">
           <ul class="nav-list">
-            <li><a href="../index.html#products">Products</a></li>
-            <li><a href="../blog.html">Blog</a></li>
-            <li><a href="../index.html#contact" class="btn btn-sm btn-outline">Contact</a></li>
+            <li><a href="../index.html#products">Cloud Apps</a></li>
+            <li><a href="../index.html#atlassian">Jira Apps</a></li>
+            <li><a href="../blog.html" class="active">Blog</a></li>
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#contact" class="btn btn-sm btn-outline">Contact Us</a></li>
           </ul>
         </nav>
       </div>
@@ -420,10 +422,11 @@ const blogIndexHtml = `<!DOCTYPE html>
         </a>
         <nav class="site-nav">
           <ul class="nav-list">
-            <li><a href="index.html#products">Products</a></li>
+            <li><a href="index.html#products">Cloud Apps</a></li>
+            <li><a href="index.html#atlassian">Jira Apps</a></li>
             <li><a href="blog.html" class="active">Blog</a></li>
             <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#contact" class="btn btn-sm btn-outline">Contact</a></li>
+            <li><a href="index.html#contact" class="btn btn-sm btn-outline">Contact Us</a></li>
           </ul>
         </nav>
       </div>
