@@ -12,22 +12,24 @@ const legacyPaths = new Map([
   ["imprint.svg", "imprint.5b7642bfeda1.svg"],
 ]);
 const assets = new Map(
-  ["styles.css", "interactions.js", "imprint.svg"].map((file) => {
-    const source = path.join(assetsDir, file);
-    const hash = createHash("sha256")
-      .update(readFileSync(source))
-      .digest("hex")
-      .slice(0, 12);
-    const { name, ext } = path.parse(file);
-    return [
-      file,
-      {
-        source,
-        previousPath: legacyPaths.get(file),
-        versioned: `${name}${ext}?v=${hash}`,
-      },
-    ];
-  }),
+  ["styles.css", "interactions.js", "imprint.svg", "redirect.js"].map(
+    (file) => {
+      const source = path.join(assetsDir, file);
+      const hash = createHash("sha256")
+        .update(readFileSync(source))
+        .digest("hex")
+        .slice(0, 12);
+      const { name, ext } = path.parse(file);
+      return [
+        file,
+        {
+          source,
+          previousPath: legacyPaths.get(file),
+          versioned: `${name}${ext}?v=${hash}`,
+        },
+      ];
+    },
+  ),
 );
 
 function assetFilename(file) {

@@ -1026,3 +1026,78 @@ button:focus-visible {
     row-gap: 3px;
   }
 }
+
+/* Use the existing consent controls with the light production design. */
+.legacy-anchor {
+  display: block;
+}
+.cookie-banner {
+  position: fixed;
+  inset: auto 16px 16px;
+  max-width: 760px;
+  margin-inline: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  z-index: 20;
+  box-shadow: 0 8px 26px rgb(23 42 43 / 18%);
+  max-height: min(80vh, 500px);
+  overflow: auto;
+}
+.cookie-banner[hidden],
+.cookie-banner [hidden] {
+  display: none;
+}
+.cookie-banner-inner {
+  padding: clamp(14px, 2.8vw, 25px);
+}
+.cookie-banner-title {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+.cookie-banner-text {
+  font-size: 14px;
+  color: var(--muted);
+}
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 12px;
+}
+.cookie-actions .btn {
+  font: 650 13px var(--sans);
+  min-height: 42px;
+  border: 1px solid #799a89;
+  border-radius: 5px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--accent);
+  cursor: pointer;
+}
+.cookie-actions .btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.cookie-prefs {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cookie-pref {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.footnav .cookie-settings-link {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 35px;
+}
+@media (max-width: 510px) {
+  .cookie-banner {
+    inset: auto 10px 10px;
+  }
+}

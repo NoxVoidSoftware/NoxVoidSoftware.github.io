@@ -79,8 +79,8 @@ if (form) {
   button.disabled = false;
 }
 const cookieButton = document.querySelector("[data-cookie-settings]");
-if (cookieButton) {
-  const details = document.getElementById("preview-privacy-note");
+const details = document.getElementById("preview-privacy-note");
+if (cookieButton && details) {
   cookieButton.addEventListener("click", () => {
     details.hidden = false;
     details.focus();

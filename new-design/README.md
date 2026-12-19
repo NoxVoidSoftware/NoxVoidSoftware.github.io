@@ -1,16 +1,25 @@
-# Studio design preview
+# NoxVoid site renderer
 
-A parallel static site at `/new-design/`, never a redirect or experiment assignment. Current public pages, the sitemap, policy source text and their URLs stay unchanged. There are no tracking scripts or external JavaScript dependencies. A small preview-only script sends the support form to the same relay as the current site.
+The approved redesign is the main site. This directory is named for the original design review; its source is not published. The existing public product, policy, blog, and guide URLs are canonical. Old `/new-design/` review URLs serve small static redirects with matching canonical tags and preserve query strings and fragments when JavaScript is available.
 
-## Build
+## Build exactly what Pages publishes
 
-From the repository root, run `npm ci`, `npm run build`, and `node new-design/src/build.cjs _site/new-design`. The usual Pages assembly copies the existing public files into `_site`; the preview command adds only its own subdirectory. Preview HTML uses content-versioned URLs for CSS, JavaScript and the imprint, so a new release never depends on a stale cached asset.
+From the repository root:
+
+```sh
+npm ci
+npm run build
+mkdir -p _site
+cp -r *.html blog assets styles.css robots.txt sitemap.xml llms.txt _site/
+node new-design/src/build.cjs _site
+```
+
+The first build creates the existing article, policy, and metadata inputs. The release step then renders the new design at those established paths in `_site` without rewriting the inputs. Non-site files, including the verification HTML, and existing asset URLs remain available. The integration guide keeps its previous noindex setting.
 
 ## Where to edit
 
-- `src/catalog.js` is the preview catalog. Both the index cards and every product detail page use the same record; there are no per-product HTML files to hand-edit. Jira icons and documentation links come from the existing `content/apps` records. Plan limits are deliberately linked, not duplicated. `src/details.json` holds product-specific examples and setup steps; Jira capability details are selected from the existing product files. Each detail page has a real screenshot or an explicitly illustrative workflow. The Support links carry the selected product from the catalog into the existing form.
-- `src/views.cjs` contains the home, detail, journal, and policy layouts. `src/components.cjs` owns the shared shell, cards, buttons, and links.
-- The journal reads the existing article frontmatter in `content/blog` and wraps the canonical build output in the preview reading layout. The 15 app/integration policies use the production Markdown include helper; website privacy and the existing monday.com instructions use the same reading layout and reuse their source bodies. Displayed long dashes are normalized, and links to represented first-party pages use their preview counterparts.
-- `assets` contains the responsive stylesheet and studio illustration. The header uses the established site logo.
-
-Promoting this design to the root, changing legal or pricing policy are separate decisions.
+- `src/catalog.js` powers both the product index and product details; `src/details.json` holds product examples and onboarding. Jira Docs and icons come from `content/apps`.
+- `src/views.cjs` defines the layouts. `src/components.cjs` owns the shared shell, cards, and navigation; `src/release.cjs` owns canonical routes and inherited publication metadata.
+- Journal articles use the original Markdown build output. Product policies use the production Markdown include helper; website privacy and the monday.com guide reuse their original bodies.
+- Production uses the existing consent script, tag manager configuration, and contact relay. CSS, images, and support scripts are published under `/assets/site/` with content-versioned URLs. Prior preview aliases and asset paths remain available for cached links.
+- A standard Git revert and Pages redeploy restores the previous site's public output if needed.

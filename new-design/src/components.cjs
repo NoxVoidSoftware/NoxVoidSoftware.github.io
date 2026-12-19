@@ -4,7 +4,13 @@ const familyNames = {
   cloud: "Standalone cloud apps",
   jira: "Atlassian Marketplace apps",
 };
-const preview = "/new-design/";
+const {
+  BASE_URL,
+  headMarker,
+  home,
+  journalHref,
+  productHref,
+} = require("./release.cjs");
 function arrow(dir = "→") {
   const angle = { "→": 0, "↗": -45, "↓": 90, "←": 180 }[dir] ?? 0;
   return (
@@ -16,7 +22,6 @@ function arrow(dir = "→") {
 function link(href, label, cls = "textlink", dir = "→") {
   return `<a class="${cls}" href="${esc(href)}">${esc(label)} ${arrow(dir)}</a>`;
 }
-const home = (anchor = "") => preview + anchor;
 const contactTopic = (product) => product.canonical.replace(/\.html$/, "");
 const supportHref = (product) =>
   home(
@@ -24,10 +29,9 @@ const supportHref = (product) =>
       ? `?product=${encodeURIComponent(contactTopic(product))}#support`
       : "#support",
   );
-const previewAsset = (file) => home(assetFilename(file));
-const productHref = (p) => home("products/" + p.slug + "/");
+const assetHref = (file) => "/assets/site/" + assetFilename(file);
 const brand = () =>
-  `<a class="brand" href="${home()}" aria-label="NoxVoid Software preview home"><img src="/assets/logo.svg" width="33" height="33" alt=""><span>NoxVoid<span class="light"> Software</span></span></a>`;
+  `<a class="brand" href="${home()}" aria-label="NoxVoid Software home"><img src="/assets/logo.svg" width="33" height="33" alt=""><span>NoxVoid<span class="light"> Software</span></span></a>`;
 function shell({
   title,
   description,
@@ -36,7 +40,7 @@ function shell({
   supportProduct = null,
   interaction = false,
 }) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f7f1"><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://noxvoidsoftware.github.io/${esc(canonical)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${previewAsset("styles.css")}"><title>${esc(title)} | NoxVoid Software</title></head><body><a class="skip" href="#main">Skip to content</a><div class="preview"><div class="wrap"><span><i aria-hidden="true"></i> Design preview</span><a href="/${esc(canonical)}">View current site ${arrow("↗")}</a></div></div><header class="header"><div class="wrap bar">${brand()}<nav aria-label="Primary"><a href="${home("#catalog")}">Products</a><a href="${home("journal/")}">Journal</a><a href="${supportHref(supportProduct)}" class="nav-support">Support</a></nav></div></header><main id="main" tabindex="-1">${content}</main><footer><div class="wrap">${brand()}<nav class="footnav" aria-label="Footer"><a href="${home("journal/")}">Journal</a><a href="${home("privacy.html")}">Privacy &amp; cookies</a><a href="${supportHref(supportProduct)}">Support</a><a href="https://github.com/NoxVoidSoftware">GitHub ${arrow("↗")}</a></nav></div></footer>${interaction ? `<script defer src="${previewAsset("interactions.js")}"></script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f7f1"><meta name="description" content="${esc(description)}"><link rel="canonical" href="${BASE_URL}/${esc(canonical)}"><link rel="describedby" href="${BASE_URL}/llms.txt"><meta property="og:url" content="${BASE_URL}/${esc(canonical)}"><meta property="og:title" content="${esc(title)} | NoxVoid Software"><meta property="og:description" content="${esc(description)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | NoxVoid Software"><meta name="twitter:description" content="${esc(description)}">${headMarker}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="${assetHref("styles.css")}"><title>${esc(title)} | NoxVoid Software</title></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap bar">${brand()}<nav aria-label="Primary"><a href="${home("#catalog")}">Products</a><a href="${journalHref}">Journal</a><a href="${supportHref(supportProduct)}" class="nav-support">Support</a></nav></div></header><main id="main" tabindex="-1">${content}</main><footer><div class="wrap">${brand()}<nav class="footnav" aria-label="Footer"><a href="${journalHref}">Journal</a><a href="${home("privacy.html")}">Privacy &amp; cookies</a><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button><a href="${supportHref(supportProduct)}">Support</a><a href="https://github.com/NoxVoidSoftware">GitHub ${arrow("↗")}</a></nav></div></footer>${interaction ? `<script defer src="${assetHref("interactions.js")}"></script>` : ""}</body></html>`;
 }
 function icon(p, large = false) {
   const lines = {
@@ -77,7 +81,7 @@ module.exports = {
   crumbs,
   heading,
   productHref,
-  previewAsset,
+  assetHref,
   supportHref,
   contactTopic,
   arrow,

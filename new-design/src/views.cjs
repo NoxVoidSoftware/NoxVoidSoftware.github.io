@@ -9,11 +9,12 @@ const {
   crumbs,
   heading,
   productHref,
-  previewAsset,
+  assetHref,
   supportHref,
   arrow,
   familyNames,
 } = require("./components.cjs");
+const { articleHref, guideHref, journalHref } = require("./release.cjs");
 const { support } = require("./support.cjs");
 const docs = [
   ["privacy", "Privacy policy"],
@@ -28,13 +29,13 @@ const pretty = (iso) =>
     timeZone: "UTC",
   }).format(new Date(iso + "T00:00:00Z"));
 function journalList(articles) {
-  return `<ol class="journal">${articles.map((a) => `<li><a href="${home(`journal/${esc(a.slug)}/`)}"><time datetime="${esc(a.date)}">${esc(pretty(a.date))}</time><h3>${esc(a.title)}</h3>${arrow("→")}</a></li>`).join("")}</ol>`;
+  return `<ol class="journal">${articles.map((a) => `<li><a href="${articleHref(a)}"><time datetime="${esc(a.date)}">${esc(pretty(a.date))}</time><h3>${esc(a.title)}</h3>${arrow("→")}</a></li>`).join("")}</ol>`;
 }
 function indexPage(products, articles) {
   const groups = Object.entries(familyNames)
     .map(
       ([id, fam], i) =>
-        `<section class="group ${id}" id="${id}" aria-labelledby="heading-${id}"><h3 class="group-title" id="heading-${id}"><span class="idx" aria-hidden="true">${i ? "02" : "01"}</span>${fam}</h3><ul class="cards">${products
+        `<span class="legacy-anchor" id="${id === "cloud" ? "products" : "atlassian"}" aria-hidden="true"></span><section class="group ${id}" id="${id}" aria-labelledby="heading-${id}"><h3 class="group-title" id="heading-${id}"><span class="idx" aria-hidden="true">${i ? "02" : "01"}</span>${fam}</h3><ul class="cards">${products
           .filter((p) => p.family === id)
           .map(card)
           .join("")}</ul></section>`,
@@ -46,7 +47,7 @@ function indexPage(products, articles) {
     description:
       "Standalone cloud tools for client work and Atlassian Marketplace apps built by NoxVoid Software.",
     interaction: true,
-    content: `<div class="wrap"><section class="hero"><div><p class="kicker">Independent software studio</p><h1>The handoff,<br><em>handled.</em></h1><p class="lead">Share progress, collect documents and follow feedback. Choose a standalone app or one built for your Atlassian workspace.</p><div class="actions">${link("#cloud", "Browse cloud apps", "button", "↓")}${link("#jira", "Explore Jira apps", "textlink", "↓")}</div></div><figure class="plate"><img src="${previewAsset("imprint.svg")}" width="530" height="308" alt=""><figcaption class="caption"><span>Studio imprint</span><span>NoxVoid Software</span></figcaption></figure></section><section id="catalog" class="section">${heading("Product index", "Find your tool.", "Choose by where your team works. Standalone apps open in your browser; Marketplace apps live in your Atlassian workspace.")}${groups}</section><section class="section" aria-label="Recent articles">${heading("Studio journal", "From the workbench.")}${journalList(articles.slice(0, 3))}<div class="actions">${link(home("journal/"), "All articles")}</div></section></div>${support(products)}`,
+    content: `<div class="wrap"><section class="hero" id="about"><div><p class="kicker">Independent software studio</p><h1>The handoff,<br><em>handled.</em></h1><p class="lead">Share progress, collect documents and follow feedback. Choose a standalone app or one built for your Atlassian workspace.</p><div class="actions">${link("#cloud", "Browse cloud apps", "button", "↓")}${link("#jira", "Explore Jira apps", "textlink", "↓")}</div></div><figure class="plate"><img src="${assetHref("imprint.svg")}" width="530" height="308" alt=""><figcaption class="caption"><span>Studio imprint</span><span>NoxVoid Software</span></figcaption></figure></section><section id="catalog" class="section">${heading("Product index", "Find your tool.", "Choose by where your team works. Standalone apps open in your browser; Marketplace apps live in your Atlassian workspace.")}${groups}</section><section class="section" aria-label="Recent articles">${heading("Studio journal", "From the workbench.")}${journalList(articles.slice(0, 3))}<div class="actions">${link(journalHref, "All articles")}</div></section></div>${support(products)}`,
   });
 }
 function journal(articles) {
@@ -64,10 +65,7 @@ function detail(p, products) {
   const quickLinks = [];
   if (p.kb) quickLinks.push([p.kb, "Setup docs"]);
   else if (p.slug === "clientstatus")
-    quickLinks.push([
-      home("products/clientstatus/monday-guide/"),
-      "monday.com guide",
-    ]);
+    quickLinks.push([guideHref, "monday.com guide"]);
   else quickLinks.push(["#setup", "Setup steps"]);
   if (p.pricing) quickLinks.push([p.pricing, "Pricing"]);
 
@@ -131,7 +129,6 @@ function readingPage({
   metadata,
   updated = false,
   legal = false,
-  privacyNote = false,
   interaction = false,
   subtitle = "",
   links = [],
@@ -149,7 +146,7 @@ function readingPage({
     description,
     canonical,
     interaction,
-    content: `<div class="wrap"><article class="readable">${crumbs(...crumb)}<header><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1>${subtitle ? `<p><strong>${esc(subtitle)}</strong></p>` : ""}${meta ? `<p class="article-meta">${meta}</p>` : ""}</header>${privacyNote ? `<p class="policy-note" id="preview-privacy-note" tabindex="-1">This is the existing site policy. This design preview does not load analytics or marketing cookies. Sending the contact form still uses the same service described below. To change settings for the current site, use the “View current site” link above.</p>` : ""}<div class="${legal ? "policy-body" : "reading-body"}">${html}</div>${links.length ? `<hr>${resources(links)}` : ""}</article></div>`,
+    content: `<div class="wrap"><article class="readable">${crumbs(...crumb)}<header><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1>${subtitle ? `<p><strong>${esc(subtitle)}</strong></p>` : ""}${meta ? `<p class="article-meta">${meta}</p>` : ""}</header><div class="${legal ? "policy-body" : "reading-body"}">${html}</div>${links.length ? `<hr>${resources(links)}` : ""}</article></div>`,
   });
 }
 function legal({ app, doc, description, updated, html, product }) {

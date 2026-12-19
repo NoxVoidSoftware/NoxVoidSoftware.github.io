@@ -45,9 +45,7 @@ function prose(html, canonical, routes) {
             link.pathname === "/index.html" ? "/" : link.pathname;
           const route = isAnchor && routes.get(canonicalPath);
           const hash =
-            route === "/new-design/"
-              ? anchored[link.hash] || link.hash
-              : link.hash;
+            route === "/" ? anchored[link.hash] || link.hash : link.hash;
           if (isAnchor && !route && !link.pathname.startsWith("/assets/"))
             throw Error(
               `No preview route for ${link.pathname} linked by ${canonical}`,

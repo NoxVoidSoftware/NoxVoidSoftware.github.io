@@ -6,7 +6,7 @@ function support(products) {
       (p) => `<option value="${esc(contactTopic(p))}">${esc(p.name)}</option>`,
     )
     .join("");
-  return `<section class="contact" id="support" aria-labelledby="contact-title">
+  return `<span class="legacy-anchor" id="contact" aria-hidden="true"></span><section class="contact" id="support" aria-labelledby="contact-title">
   <div class="wrap contact-layout">
     <div><p class="kicker">Studio support</p><h2 class="contact-title" id="contact-title">Questions about a product?</h2>
     <p>Tell us which tool you use and where you are getting stuck.</p>

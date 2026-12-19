@@ -143,4 +143,4 @@ ${items}          <a href="index.html" class="product-link">Back to Home</a>
 `;
 }
 
-module.exports = { BASE_URL, VENDOR_URL, esc, head, siteHeader, siteFooter };
+module.exports = { BASE_URL, VENDOR_URL, CONSENT_SNIPPET, esc, head, siteHeader, siteFooter };

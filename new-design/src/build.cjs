@@ -14,20 +14,31 @@ const {
   readingPage,
 } = require("./views.cjs");
 const { articleBody, prose, dash } = require("./content.cjs");
-const { productHref, home } = require("./components.cjs");
+const { assetHref } = require("./components.cjs");
+const {
+  BASE_URL,
+  home,
+  journalHref,
+  guideFile,
+  guideHref,
+  productHref,
+  articleHref,
+  inheritPublicationMetadata,
+  redirectPage,
+  canonicalURL,
+} = require("./release.cjs");
 const catalog = require("./catalog.js");
 const details = require("./details.json");
 const root = path.resolve(__dirname, "../..");
 const output = process.argv[2] && path.resolve(process.argv[2]);
 if (
-  !output ||
-  output === root ||
-  path.basename(output) !== "new-design" ||
-  output === path.dirname(__dirname)
-)
+  output !== path.join(root, "_site") ||
+  !fs.existsSync(path.join(output, "sitemap.xml"))
+) {
   throw Error(
-    "Run npm run build, then node new-design/src/build.cjs _site/new-design",
+    "Run the normal build and assemble the existing _site files first",
   );
+}
 const src = (...parts) => path.join(root, ...parts);
 const read = (file) => fs.readFileSync(file, "utf8");
 const iso = (d) =>
@@ -93,32 +104,45 @@ const articles = fs
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
-const guideFile = "clientstatus-monday-how-to-use.html";
-const guideRoute = "products/clientstatus/monday-guide/";
 const routes = new Map([
   ["/", home()],
-  ["/blog.html", home("journal/")],
+  ["/blog.html", journalHref],
   ["/privacy.html", home("privacy.html")],
-  ["/" + guideFile, home(guideRoute)],
+  [guideHref, guideHref],
 ]);
 for (const p of products) routes.set("/" + p.canonical, productHref(p));
-for (const a of articles)
-  routes.set("/" + a.canonical, home(`journal/${a.slug}/`));
+for (const a of articles) routes.set(articleHref(a), articleHref(a));
 for (const app of Object.values(sources))
   for (const doc of docs) {
     const file = doc[0] + "-" + app.slug + ".html";
     routes.set("/" + file, home(file));
   }
-emit("index.html", indexPage(products, articles));
-emit("journal/index.html", journal(articles));
+const emitted = new Set();
+const aliases = new Map([
+  ["index.html", "index.html"],
+  ["journal/index.html", "blog.html"],
+  ["products/clientstatus/monday-guide/index.html", guideFile],
+  ["privacy.html", "privacy.html"],
+]);
+function publish(file, html) {
+  if (emitted.has(file)) throw Error(`Duplicate canonical page: ${file}`);
+  const page = inheritPublicationMetadata(html, read(src(file)), file);
+  if (!page.includes(`href="${canonicalURL(file)}"`))
+    throw Error(`Mismatched canonical: ${file}`);
+  emit(file, page);
+  emitted.add(file);
+}
+publish("index.html", indexPage(products, articles));
+publish("blog.html", journal(articles));
 for (const a of articles) {
   // Use the canonical build output to share the exact Markdown rendering and image attributes.
   const body = articleBody(read(src(a.canonical)));
-  emit(
-    `journal/${a.slug}/index.html`,
+  aliases.set(`journal/${a.slug}/index.html`, a.canonical);
+  publish(
+    a.canonical,
     readingPage({
       ...a,
-      crumb: [home("journal/"), "Studio journal"],
+      crumb: [journalHref, "Studio journal"],
       kicker: a.category,
       metadata: a.readTime,
       html: prose(body, a.canonical, routes),
@@ -132,12 +156,13 @@ for (const p of products) {
       prose(marked.parseInline(copy), p.canonical, routes),
     ]);
   }
-  emit("products/" + p.slug + "/index.html", detail(p, products));
+  aliases.set(`products/${p.slug}/index.html`, p.canonical);
+  publish(p.canonical, detail(p, products));
 }
 const privacy = read(src("privacy.html"));
 const updated = privacy.match(/datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
 if (!updated) throw Error("Missing date in canonical global privacy policy");
-emit(
+publish(
   "privacy.html",
   readingPage({
     canonical: "privacy.html",
@@ -148,8 +173,6 @@ emit(
     crumb: [home(), "Studio home"],
     date: updated,
     updated: true,
-    interaction: true,
-    privacyNote: true,
     legal: true,
     html: prose(articleBody(privacy), "privacy.html", routes),
   }),
@@ -158,8 +181,8 @@ const guide = read(src(guideFile));
 const guideBody = guide.match(/<main>\s*<h1>([^<]+)<\/h1>([\s\S]+?)<\/main>/);
 if (!guideBody)
   throw Error("Could not read ClientStatus monday.com integration guide");
-emit(
-  guideRoute + "index.html",
+publish(
+  guideFile,
   readingPage({
     canonical: guideFile,
     title: dash(guideBody[1]),
@@ -186,7 +209,8 @@ for (const a of Object.values(sources)) {
       file,
       routes,
     );
-    emit(
+    aliases.set(file, file);
+    publish(
       file,
       legal({
         app: a,
@@ -200,10 +224,35 @@ for (const a of Object.values(sources)) {
   }
 }
 for (const [file, { source, previousPath }] of assets) {
-  // Stable asset paths let archived HTML fall back safely after a preview update.
-  fs.copyFileSync(source, path.join(output, file));
-  if (previousPath) fs.copyFileSync(source, path.join(output, previousPath));
+  if (file !== "redirect.js") {
+    // Older browser tabs may still request the original preview assets.
+    fs.mkdirSync(path.join(output, "new-design"), { recursive: true });
+    fs.copyFileSync(source, path.join(output, "new-design", file));
+    if (previousPath)
+      fs.copyFileSync(source, path.join(output, "new-design", previousPath));
+  }
+  fs.mkdirSync(path.join(output, "assets", "site"), { recursive: true });
+  fs.copyFileSync(source, path.join(output, "assets", "site", file));
+}
+for (const [previewFile, canonicalFile] of aliases) {
+  if (!emitted.has(canonicalFile))
+    throw Error(`Alias to unknown page: ${canonicalFile}`);
+  emit(
+    path.join("new-design", previewFile),
+    redirectPage(canonicalFile, assetHref("redirect.js")),
+  );
+}
+const sitemap = read(path.join(output, "sitemap.xml"));
+if (!sitemap.includes(`<loc>${BASE_URL}/</loc>`))
+  throw Error("Missing homepage in sitemap");
+for (const match of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  const relative = new URL(match[1]).pathname.slice(1) || "index.html";
+  const page = emitted.has(relative) && read(path.join(output, relative));
+  if (!page || /<meta name="robots" content="noindex/i.test(page))
+    throw Error(
+      `Sitemap target must resolve to an indexable canonical page: ${match[1]}`,
+    );
 }
 console.log(
-  `Built preview: ${products.length} products, ${Object.keys(sources).length * docs.length + 1} policies, ${articles.length} articles, one integration guide.`,
+  `Released ${emitted.size} canonical pages and ${aliases.size} preview aliases. Assets and non-site HTML retained.`,
 );
