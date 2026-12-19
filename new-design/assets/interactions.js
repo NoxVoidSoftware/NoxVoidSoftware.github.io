@@ -1,6 +1,11 @@
 "use strict";
 const form = document.getElementById("contact-form");
 if (form) {
+  const topic = new URLSearchParams(location.search).get("product");
+  const product = form.elements.namedItem("product");
+  // Only accept the existing form options; unexpected or missing values stay on General inquiry.
+  if (Array.from(product.options).some(({ value }) => value === topic))
+    product.value = topic;
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById("form-alert");
   const fields = ["name", "email", "product", "message"];

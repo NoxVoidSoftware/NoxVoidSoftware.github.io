@@ -199,10 +199,10 @@ for (const a of Object.values(sources)) {
     );
   }
 }
-for (const [file, { source, fingerprinted }] of assets) {
-  // Keep the previous URL available for HTML already cached by a browser.
+for (const [file, { source, previousPath }] of assets) {
+  // Stable asset paths let archived HTML fall back safely after a preview update.
   fs.copyFileSync(source, path.join(output, file));
-  fs.copyFileSync(source, path.join(output, fingerprinted));
+  if (previousPath) fs.copyFileSync(source, path.join(output, previousPath));
 }
 console.log(
   `Built preview: ${products.length} products, ${Object.keys(sources).length * docs.length + 1} policies, ${articles.length} articles, one integration guide.`,

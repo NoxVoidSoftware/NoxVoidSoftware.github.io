@@ -37,7 +37,7 @@ module.exports = [
       "Send clients one checklist for files and answers. See what is still missing without digging through email.",
     features: [
       [
-        "Set the checklist",
+        "Choose what to request",
         "List the documents or answers you need for this request.",
       ],
       [
@@ -45,8 +45,8 @@ module.exports = [
         "Clients submit items from the request page without signing up for a Collectly account.",
       ],
       [
-        "Finish the handoff",
-        "Follow up with email reminders and download the collected files as a ZIP.",
+        "Track the submission",
+        "See which items the client has sent and which ones are still outstanding.",
       ],
     ],
   },

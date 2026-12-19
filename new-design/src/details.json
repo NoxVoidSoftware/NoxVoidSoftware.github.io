@@ -30,7 +30,16 @@
       "Create a workspace and add an order or connect your Google Sheet on a plan that supports sync.",
       "Set the milestones and decide which progress information the client should see.",
       "Open the customer view and check it before you share the order link."
-    ]
+    ],
+    "example": {
+      "title": "A customer checks a delivery",
+      "caption": "A customer view for a website project. Only the milestones you choose to share are shown.",
+      "rows": [
+        ["Design approved", "Done"],
+        ["Build and review", "In progress"],
+        ["Files delivery", "Next"]
+      ]
+    }
   },
   "collectly": {
     "platform": "Standalone web app",
@@ -47,23 +56,33 @@
     ],
     "capabilities": [
       [
-        "Reusable checklists",
-        "Create a checklist with file requests and questions. Save reusable request templates for repeat workflows."
+        "Automated reminders",
+        "Set an email reminder so a client can see what still needs attention without a manual follow-up."
       ],
       [
-        "Reminders",
-        "Set up email reminders on requests instead of keeping a manual follow-up list."
+        "Inline previews",
+        "Open submitted documents in the review screen before exporting them."
       ],
       [
-        "Review and export",
-        "Preview submitted documents, check what’s missing and download the collection as a structured ZIP."
+        "Structured ZIP export",
+        "Download the finished submission as an archive instead of saving each attachment separately."
       ]
     ],
     "setup": [
       "Create a new request and add the documents or answers you need.",
       "Copy the request link or send it to the client by email.",
       "Review the submitted items and export the completed collection."
-    ]
+    ],
+    "example": {
+      "title": "A coordinator sees what’s missing",
+      "caption": "An onboarding request with three items. The coordinator can follow up on the outstanding file.",
+      "rows": [
+        ["Signed agreement", "Received"],
+        ["Billing contact", "Answered"],
+        ["Proof of address", "Still needed"]
+      ]
+    },
+    "pricing": "https://collectly.cloud/pricing"
   },
   "caseforge": {
     "platform": "Standalone web app",
@@ -95,7 +114,16 @@
       "Create a case and enter the facts that repeat across your documents.",
       "Set up a template and map the fields to the case details.",
       "Generate a sample document and review it before using it."
-    ]
+    ],
+    "example": {
+      "title": "One case, two draft documents",
+      "caption": "Fill the template with the matter’s details, then choose a file format for review or delivery.",
+      "rows": [
+        ["Matter", "Lease renewal"],
+        ["Template", "Engagement letter"],
+        ["Document exports", "DOCX or PDF"]
+      ]
+    }
   },
   "collectly-jira": {
     "platform": "Jira Cloud",
@@ -114,7 +142,16 @@
       "Install the app on your Jira Cloud site as an administrator.",
       "Open a Jira issue, choose the Collectly panel and build the request or select a template.",
       "Send the form link. Review each answer or file in Jira and request corrections only where needed."
-    ]
+    ],
+    "example": {
+      "title": "Review an external submission",
+      "caption": "The issue stays in Jira; the client uses a separate request link and can resubmit only what needs fixing.",
+      "rows": [
+        ["Onboarding issue", "ONB-42"],
+        ["Signed agreement", "Approved"],
+        ["Proof of address", "Resubmit requested"]
+      ]
+    }
   },
   "cyclepulse": {
     "platform": "Jira Cloud",
@@ -133,7 +170,16 @@
       "Install CyclePulse on Jira Cloud and open a team project.",
       "Set its work calendar before interpreting elapsed times; choose the relevant time zone, working days and hours.",
       "Run the report for the issues you want to compare, then drill down or export the result."
-    ]
+    ],
+    "example": {
+      "title": "Spot the wait in review",
+      "caption": "Illustrative working-time values for one issue, not real customer data. Review took longer than active development.",
+      "rows": [
+        ["In progress", "3 h"],
+        ["Code review", "9 h"],
+        ["QA", "2 h"]
+      ]
+    }
   },
   "domainguard": {
     "platform": "Jira Service Management Cloud",
@@ -157,6 +203,10 @@
       "path": "assets/marketplace/domainguard/screenshot-1-rules.png",
       "alt": "DomainGuard Rules dashboard showing organization domain mappings and routing controls",
       "caption": "DomainGuard’s rules dashboard on the Jira Service Management app."
+    },
+    "example": {
+      "title": "Route a request to the right customer",
+      "caption": "A known email domain sends the request to its mapped Jira Service Management organization."
     }
   },
   "wishly": {
@@ -181,6 +231,10 @@
       "path": "assets/marketplace/wishly/screenshot-1-ideas.png",
       "alt": "Wishly public portal showing ideas and vote counts",
       "caption": "The customer-facing Wishly feedback portal."
+    },
+    "example": {
+      "title": "Bring customer votes into Jira",
+      "caption": "Customers use the public portal; your team sees the results in Jira Product Discovery."
     }
   }
 }

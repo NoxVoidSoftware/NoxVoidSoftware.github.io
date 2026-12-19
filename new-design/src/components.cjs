@@ -17,6 +17,13 @@ function link(href, label, cls = "textlink", dir = "→") {
   return `<a class="${cls}" href="${esc(href)}">${esc(label)} ${arrow(dir)}</a>`;
 }
 const home = (anchor = "") => preview + anchor;
+const contactTopic = (product) => product.canonical.replace(/\.html$/, "");
+const supportHref = (product) =>
+  home(
+    product
+      ? `?product=${encodeURIComponent(contactTopic(product))}#support`
+      : "#support",
+  );
 const previewAsset = (file) => home(assetFilename(file));
 const productHref = (p) => home("products/" + p.slug + "/");
 const brand = () =>
@@ -26,9 +33,10 @@ function shell({
   description,
   canonical,
   content,
+  supportProduct = null,
   interaction = false,
 }) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f7f1"><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://noxvoidsoftware.github.io/${esc(canonical)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${previewAsset("styles.css")}"><title>${esc(title)} | NoxVoid Software</title></head><body><a class="skip" href="#main">Skip to content</a><div class="preview"><div class="wrap"><span><i aria-hidden="true"></i> Design preview</span><a href="/${esc(canonical)}">View current site ${arrow("↗")}</a></div></div><header class="header"><div class="wrap bar">${brand()}<nav aria-label="Primary"><a href="${home("#catalog")}">Products</a><a href="${home("journal/")}">Journal</a><a href="${home("#support")}" class="nav-support">Support</a></nav></div></header><main id="main" tabindex="-1">${content}</main><footer><div class="wrap">${brand()}<nav class="footnav" aria-label="Footer"><a href="${home("journal/")}">Journal</a><a href="${home("privacy.html")}">Privacy &amp; cookies</a><a href="${home("#support")}">Support</a><a href="https://github.com/NoxVoidSoftware">GitHub ${arrow("↗")}</a></nav></div></footer>${interaction ? `<script defer src="${previewAsset("interactions.js")}"></script>` : ""}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f7f1"><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://noxvoidsoftware.github.io/${esc(canonical)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${previewAsset("styles.css")}"><title>${esc(title)} | NoxVoid Software</title></head><body><a class="skip" href="#main">Skip to content</a><div class="preview"><div class="wrap"><span><i aria-hidden="true"></i> Design preview</span><a href="/${esc(canonical)}">View current site ${arrow("↗")}</a></div></div><header class="header"><div class="wrap bar">${brand()}<nav aria-label="Primary"><a href="${home("#catalog")}">Products</a><a href="${home("journal/")}">Journal</a><a href="${supportHref(supportProduct)}" class="nav-support">Support</a></nav></div></header><main id="main" tabindex="-1">${content}</main><footer><div class="wrap">${brand()}<nav class="footnav" aria-label="Footer"><a href="${home("journal/")}">Journal</a><a href="${home("privacy.html")}">Privacy &amp; cookies</a><a href="${supportHref(supportProduct)}">Support</a><a href="https://github.com/NoxVoidSoftware">GitHub ${arrow("↗")}</a></nav></div></footer>${interaction ? `<script defer src="${previewAsset("interactions.js")}"></script>` : ""}</body></html>`;
 }
 function icon(p, large = false) {
   const lines = {
@@ -70,6 +78,8 @@ module.exports = {
   heading,
   productHref,
   previewAsset,
+  supportHref,
+  contactTopic,
   arrow,
   familyNames,
 };

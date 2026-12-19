@@ -1,10 +1,9 @@
-const { esc, home } = require("./components.cjs");
+const { esc, home, contactTopic } = require("./components.cjs");
 const supportEmail = "support@collectly.cloud";
 function support(products) {
   const options = products
     .map(
-      (p) =>
-        `<option value="${esc(p.canonical.replace(/\.html$/, ""))}">${esc(p.name)}</option>`,
+      (p) => `<option value="${esc(contactTopic(p))}">${esc(p.name)}</option>`,
     )
     .join("");
   return `<section class="contact" id="support" aria-labelledby="contact-title">

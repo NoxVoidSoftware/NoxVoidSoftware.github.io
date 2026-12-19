@@ -672,9 +672,6 @@ footer .wrap {
   .bar nav a {
     font-size: 12px;
   }
-  .bar .nav-support {
-    display: none;
-  }
   .hero h1 {
     font-size: clamp(50px, 14vw, 68px);
   }
@@ -926,5 +923,106 @@ button:focus-visible {
   .detail-tiles,
   .form-pair {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Shared above-the-fold workflow examples. Illustrations are intentionally not app chrome. */
+.product-intro {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+}
+.workflow-example {
+  min-width: 0;
+  background: var(--jade);
+  border: 1px solid #97b5a4;
+  border-radius: 8px;
+  padding: clamp(16px, 2vw, 23px);
+}
+.example-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.example-top .meta {
+  color: var(--accent);
+}
+.example-platform {
+  color: var(--muted);
+  font-size: 13px;
+}
+.workflow-example h2 {
+  margin: 12px 0 6px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.45vw, 37px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+}
+.example-caption {
+  color: var(--muted);
+  font-size: 14px;
+}
+.sample-rows {
+  margin-top: 15px;
+  background: var(--panel);
+  border: 1px solid #aebfb3;
+  border-radius: 5px;
+  padding-inline: 12px;
+}
+.sample-rows > div {
+  padding: 8px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  font-size: 13px;
+}
+.sample-rows > div + div {
+  border-top: 1px solid var(--rule);
+}
+.sample-rows dt,
+.sample-rows dd {
+  overflow-wrap: anywhere;
+}
+.sample-rows dt {
+  color: var(--muted);
+}
+.sample-rows dd {
+  text-align: right;
+  font-weight: 680;
+}
+.workflow-image {
+  margin: 15px 0 0;
+}
+.workflow-image img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #aebfb3;
+  border-radius: 5px;
+  background: var(--panel);
+}
+.workflow-image figcaption {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .product-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 510px) {
+  .bar nav {
+    min-width: 0;
+    gap: clamp(13px, 4vw, 22px);
+    flex-wrap: wrap;
+  }
+  .bar nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .bar {
+    row-gap: 3px;
   }
 }

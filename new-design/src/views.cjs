@@ -10,6 +10,7 @@ const {
   heading,
   productHref,
   previewAsset,
+  supportHref,
   arrow,
   familyNames,
 } = require("./components.cjs");
@@ -60,73 +61,63 @@ function journal(articles) {
 function detail(p, products) {
   const jira = p.family === "jira";
   const openLabel = jira ? "Open in Marketplace" : "Open " + p.name;
-  const links = [
-    [p.url, jira ? "Atlassian Marketplace listing" : "Product website"],
-  ];
-  if (p.pricing) links.push([p.pricing, "Plans & pricing"]);
-  if (p.kb) links.push([p.kb, "Knowledge base"]);
-  if (p.privacy) links.push([p.privacy, "Privacy policy"]);
+  const quickLinks = [];
+  if (p.kb) quickLinks.push([p.kb, "Setup docs"]);
+  else if (p.slug === "clientstatus")
+    quickLinks.push([
+      home("products/clientstatus/monday-guide/"),
+      "monday.com guide",
+    ]);
+  else quickLinks.push(["#setup", "Setup steps"]);
+  if (p.pricing) quickLinks.push([p.pricing, "Pricing"]);
+
+  const referenceLinks = [];
+  if (p.privacy) referenceLinks.push([p.privacy, "Product privacy policy"]);
   if (p.policySlug)
-    links.push(
+    referenceLinks.push(
       ...docs.map(([k, n]) => [home(k + "-" + p.policySlug + ".html"), n]),
     );
   if (p.slug === "clientstatus")
-    links.push(
-      [
-        home("products/clientstatus/monday-guide/"),
-        "monday.com integration guide",
-      ],
-      [
-        home("privacy-clientstatus-monday.html"),
-        "monday.com integration policies",
-      ],
-    );
+    referenceLinks.push([
+      home("privacy-clientstatus-monday.html"),
+      "monday.com integration policies",
+    ]);
+  if (p.slug === "caseforge")
+    referenceLinks.push([home("privacy.html"), "Studio privacy policy"]);
   const sibling =
     p.slug === "collectly"
       ? products.find((x) => x.slug === "collectly-jira")
       : p.slug === "collectly-jira"
         ? products.find((x) => x.slug === "collectly")
         : null;
-  const steps = (entries) =>
-    `<ol class="features">${entries.map(([name, copy], i) => `<li><span class="idx" aria-hidden="true">0${i + 1}</span><h3>${esc(name)}</h3><p>${esc(copy)}</p></li>`).join("")}</ol>`;
+  if (sibling)
+    referenceLinks.push([productHref(sibling), `Explore ${sibling.name}`]);
+
   const capabilities =
     p.capabilityHtml ||
     p.capabilities.map(([title, copy]) => [title, esc(copy)]);
   const tiles = (entries) =>
     `<ul class="detail-tiles">${entries.map(([name, html]) => `<li><h3>${esc(name)}</h3><p>${html}</p></li>`).join("")}</ul>`;
-  const quick = [
-    [
-      p.kb ||
-        (p.slug === "clientstatus"
-          ? home("products/clientstatus/monday-guide/")
-          : "#setup"),
-      p.kb
-        ? "Docs"
-        : p.slug === "clientstatus"
-          ? "monday.com Docs"
-          : "Setup guide",
-    ],
-    p.pricing ? [p.pricing, "Pricing"] : [p.url, "Official product site"],
-  ];
-  if (p.slug === "caseforge")
-    links.push([home("privacy.html"), "Studio privacy policy"]);
-  const preview = p.screenshot
-    ? `<figure class="product-screenshot"><img src="/${esc(p.screenshot.path)}" alt="${esc(p.screenshot.alt)}" width="1840" height="900" loading="lazy" decoding="async"><figcaption>${esc(p.screenshot.caption)}</figcaption></figure>`
-    : "";
+
+  const { example } = p;
+  const illustration = p.screenshot
+    ? `<figure class="workflow-image"><a href="/${esc(p.screenshot.path)}" aria-label="View full ${esc(p.name)} screenshot"><img src="/${esc(p.screenshot.path)}" alt="${esc(p.screenshot.alt)}" width="1840" height="900" decoding="async"></a><figcaption>${esc(p.screenshot.caption)}</figcaption></figure>`
+    : `<dl class="sample-rows">${example.rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`;
+
   return shell({
     title: p.name,
     canonical: p.canonical,
     description: p.short,
+    supportProduct: p,
     content: `<div class="wrap">${crumbs(home("#catalog"), "All products")}
     <header class="product-intro"><div><p class="kicker">${esc(familyNames[p.family])} / ${esc(p.label)}</p><h1 class="detail-title">${esc(p.name)}</h1><p class="lead">${esc(p.short)}</p>
-    <div class="actions">${link(p.url, openLabel, "button", "↗")}${link("#workflow", "How it works", "textlink", "↓")}</div>
-    ${resources(quick)}</div>
-    <aside class="spec" aria-label="Product information">${icon(p, true)}<dl><dt>Works with</dt><dd>${esc(p.platform)}</dd><dt>For example</dt><dd>${esc(p.scenarios[0][1])}</dd></dl></aside></header>
-    <section class="section" id="workflow">${heading("Product guide", "How it works.")}${steps(p.features)}${preview}</section>
+    <div class="actions">${link(p.url, openLabel, "button", "↗")}${link("#workflow", "How it works", "textlink", "↓")}</div>${resources(quickLinks)}</div>
+    <section class="workflow-example" aria-labelledby="product-example"><div class="example-top">${icon(p)}<div><p class="meta">${p.screenshot ? "Product screenshot" : "Illustrative example"}</p><p class="example-platform">${esc(p.platform)}</p></div></div><h2 id="product-example">${esc(example.title)}</h2><p class="example-caption">${esc(example.caption)}</p>${illustration}</section></header>
+    <section class="section" id="workflow">${heading("Product guide", "How it works.")}<ol class="features">${p.features.map(([name, copy], i) => `<li><span class="idx" aria-hidden="true">0${i + 1}</span><h3>${esc(name)}</h3><p>${esc(copy)}</p></li>`).join("")}</ol></section>
     <section class="section" id="capabilities">${heading("Capabilities", "What you can do.")}${tiles(capabilities)}</section>
     <section class="section" id="use-cases">${heading("Use cases", "Where it fits.")}${tiles(p.scenarios.map(([title, copy]) => [title, esc(copy)]))}</section>
-    <section class="section" id="setup">${heading("Set up", "Get started.")}<ol class="setup-steps">${p.setup.map((copy) => `<li>${esc(copy)}</li>`).join("")}</ol><p class="actions">${link(p.kb || p.url, p.kb ? "Read the setup docs" : openLabel, "button", "↗")}</p></section>
-    <section class="section" id="resources">${heading("Further reading", "Links & resources.")}${resources(links)}${sibling ? `<p class="mini-contact">Looking for the ${sibling.family === "jira" ? "Jira" : "standalone"} edition? <a href="${productHref(sibling)}">${esc(sibling.name)}</a>.</p>` : ""}</section></div>`,
+    <section class="section" id="setup">${heading("Set up", "Get started.")}<ol class="setup-steps">${p.setup.map((copy) => `<li>${esc(copy)}</li>`).join("")}</ol><p class="actions">${link(supportHref(p), `Ask about ${p.name}`)}</p></section>
+    ${referenceLinks.length ? `<section class="section" id="resources">${heading("Further reading", "Policies & resources.")}${resources(referenceLinks)}</section>` : ""}</div>`,
   });
 }
 function readingPage({
