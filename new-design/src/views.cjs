@@ -9,6 +9,7 @@ const {
   crumbs,
   heading,
   productHref,
+  previewAsset,
   arrow,
   familyNames,
 } = require("./components.cjs");
@@ -44,7 +45,7 @@ function indexPage(products, articles) {
     description:
       "Standalone cloud tools for client work and Atlassian Marketplace apps built by NoxVoid Software.",
     interaction: true,
-    content: `<div class="wrap"><section class="hero"><div><p class="kicker">Independent software studio</p><h1>The handoff,<br><em>handled.</em></h1><p class="lead">Share progress, collect documents and follow feedback. Choose a standalone app or one built for your Atlassian workspace.</p><div class="actions">${link("#cloud", "Browse cloud apps", "button", "↓")}${link("#jira", "Explore Jira apps", "textlink", "↓")}</div></div><figure class="plate"><img src="${home("imprint.svg")}" width="530" height="308" alt=""><figcaption class="caption"><span>Studio imprint</span><span>NoxVoid Software</span></figcaption></figure></section><section id="catalog" class="section">${heading("Product index", "Find your tool.", "Choose by where your team works. Standalone apps open in your browser; Marketplace apps live in your Atlassian workspace.")}${groups}</section><section class="section" aria-label="Recent articles">${heading("Studio journal", "From the workbench.")}${journalList(articles.slice(0, 3))}<div class="actions">${link(home("journal/"), "All articles")}</div></section></div>${support(products)}`,
+    content: `<div class="wrap"><section class="hero"><div><p class="kicker">Independent software studio</p><h1>The handoff,<br><em>handled.</em></h1><p class="lead">Share progress, collect documents and follow feedback. Choose a standalone app or one built for your Atlassian workspace.</p><div class="actions">${link("#cloud", "Browse cloud apps", "button", "↓")}${link("#jira", "Explore Jira apps", "textlink", "↓")}</div></div><figure class="plate"><img src="${previewAsset("imprint.svg")}" width="530" height="308" alt=""><figcaption class="caption"><span>Studio imprint</span><span>NoxVoid Software</span></figcaption></figure></section><section id="catalog" class="section">${heading("Product index", "Find your tool.", "Choose by where your team works. Standalone apps open in your browser; Marketplace apps live in your Atlassian workspace.")}${groups}</section><section class="section" aria-label="Recent articles">${heading("Studio journal", "From the workbench.")}${journalList(articles.slice(0, 3))}<div class="actions">${link(home("journal/"), "All articles")}</div></section></div>${support(products)}`,
   });
 }
 function journal(articles) {

@@ -2,6 +2,7 @@
 const fs = require("node:fs"),
   path = require("node:path");
 const matter = require("gray-matter");
+const { assets } = require("./assets.cjs");
 const { marked } = require("marked");
 const { buildLegalMarkdown } = require("../../scripts/lib/pages");
 const {
@@ -198,8 +199,11 @@ for (const a of Object.values(sources)) {
     );
   }
 }
-for (const f of ["styles.css", "imprint.svg", "interactions.js"])
-  fs.copyFileSync(path.join(__dirname, "../assets", f), path.join(output, f));
+for (const [file, { source, fingerprinted }] of assets) {
+  // Keep the previous URL available for HTML already cached by a browser.
+  fs.copyFileSync(source, path.join(output, file));
+  fs.copyFileSync(source, path.join(output, fingerprinted));
+}
 console.log(
   `Built preview: ${products.length} products, ${Object.keys(sources).length * docs.length + 1} policies, ${articles.length} articles, one integration guide.`,
 );

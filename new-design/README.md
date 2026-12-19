@@ -4,7 +4,7 @@ A parallel static site at `/new-design/`, never a redirect or experiment assignm
 
 ## Build
 
-From the repository root, run `npm ci`, `npm run build`, and `node new-design/src/build.cjs _site/new-design`. The usual Pages assembly copies the existing public files into `_site`; the preview command adds only its own subdirectory.
+From the repository root, run `npm ci`, `npm run build`, and `node new-design/src/build.cjs _site/new-design`. The usual Pages assembly copies the existing public files into `_site`; the preview command adds only its own subdirectory. Preview HTML uses fingerprinted file names for CSS, JavaScript and the imprint, so a new release never depends on a stale cached asset.
 
 ## Where to edit
 
