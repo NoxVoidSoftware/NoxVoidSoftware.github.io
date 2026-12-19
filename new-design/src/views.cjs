@@ -99,11 +99,12 @@ function detail(p, products) {
 
   const { example } = p;
   const illustration = p.screenshot
-    ? `<figure class="workflow-image"><a href="/${esc(p.screenshot.path)}" aria-label="View full ${esc(p.name)} screenshot"><img src="/${esc(p.screenshot.path)}" alt="${esc(p.screenshot.alt)}" width="1840" height="900" decoding="async"></a><figcaption>${esc(p.screenshot.caption)}</figcaption></figure>`
+    ? `<figure class="workflow-image"><a href="/${esc(p.screenshot.path)}" aria-label="View full ${esc(p.name)} screenshot"><img srcset="${[400, 800, 1200, 1840].map(w => "/assets/site/media/" + p.slug + "-" + w + ".webp " + w + "w").join(", ")}" sizes="(max-width: 700px) 85vw, (max-width: 1248px) 39vw, 470px" src="/${esc(p.screenshot.path)}" alt="${esc(p.screenshot.alt)}" width="1840" height="900" decoding="async"></a><figcaption>${esc(p.screenshot.caption)}</figcaption></figure>`
     : `<dl class="sample-rows">${example.rows.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`;
 
   return shell({
-    title: p.name,
+    title: p.searchTitle,
+    facts: { product: p },
     canonical: p.canonical,
     description: p.short,
     supportProduct: p,
@@ -131,6 +132,8 @@ function readingPage({
   legal = false,
   interaction = false,
   subtitle = "",
+  searchTitle = title,
+  facts = {},
   links = [],
 }) {
   const meta = [
@@ -142,9 +145,10 @@ function readingPage({
     .filter(Boolean)
     .join(' <span aria-hidden="true">·</span> ');
   return shell({
-    title,
+    title: searchTitle,
     description,
     canonical,
+    facts,
     interaction,
     content: `<div class="wrap"><article class="readable">${crumbs(...crumb)}<header><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1>${subtitle ? `<p><strong>${esc(subtitle)}</strong></p>` : ""}${meta ? `<p class="article-meta">${meta}</p>` : ""}</header><div class="${legal ? "policy-body" : "reading-body"}">${html}</div>${links.length ? `<hr>${resources(links)}` : ""}</article></div>`,
   });
@@ -153,6 +157,8 @@ function legal({ app, doc, description, updated, html, product }) {
   return readingPage({
     title: doc[1],
     subtitle: app.legalName,
+    searchTitle: doc[1] + " | " + (app.legalOnly ? app.legalName : product.name),
+    facts: { category: "Product policies", modified: updated },
     canonical: doc[0] + "-" + app.slug + ".html",
     description,
     crumb: [productHref(product), product.name],

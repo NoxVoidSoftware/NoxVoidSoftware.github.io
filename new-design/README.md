@@ -7,6 +7,8 @@ The approved redesign is the main site. This directory is named for the original
 From the repository root:
 
 ```sh
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install Pillow==12.2.0  # requires a DejaVu Sans or Arial system font
 npm ci
 npm run build
 mkdir -p _site
@@ -19,7 +21,8 @@ The first build creates the existing article, policy, and metadata inputs. The r
 ## Where to edit
 
 - `src/catalog.js` powers both the product index and product details; `src/details.json` holds product examples and onboarding. Jira Docs and icons come from `content/apps`.
-- `src/views.cjs` defines the layouts. `src/components.cjs` owns the shared shell, cards, and navigation; `src/release.cjs` owns canonical routes and inherited publication metadata.
+- `src/views.cjs` defines the layouts. `src/components.cjs` owns the shared shell, cards, and navigation; `src/release.cjs` owns canonical routes, redirects and preserved consent/verification tags.
+- Search titles, structured data and share cards are generated from the same route facts in `src/publication.cjs`. Catalog `contentUpdated` is the date of the last meaningful change to that product, not the last deployment. Set `updated` in article front matter for material updates and leave legal effective dates untouched.
 - Journal articles use the original Markdown build output. Product policies use the production Markdown include helper; website privacy and the monday.com guide reuse their original bodies.
 - Production uses the existing consent script, tag manager configuration, and contact relay. CSS, images, and support scripts are published under `/assets/site/` with content-versioned URLs. Prior preview aliases and asset paths remain available for cached links.
 - A standard Git revert and Pages redeploy restores the previous site's public output if needed.

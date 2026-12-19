@@ -3,6 +3,8 @@
 module.exports = [
   {
     slug: "clientstatus",
+    searchTitle: "ClientStatus: Client Portals for Order Tracking",
+    contentUpdated: "2026-12-19",
     name: "ClientStatus",
     family: "cloud",
     label: "Client portals",
@@ -28,6 +30,8 @@ module.exports = [
   },
   {
     slug: "collectly",
+    searchTitle: "Collectly: Client Document Collection Checklists",
+    contentUpdated: "2026-12-19",
     name: "Collectly",
     family: "cloud",
     label: "Document collection",
@@ -52,6 +56,8 @@ module.exports = [
   },
   {
     slug: "caseforge",
+    searchTitle: "CaseForge: Legal Case Management and Document Templates",
+    contentUpdated: "2026-12-19",
     name: "CaseForge",
     family: "cloud",
     label: "Legal casework",
@@ -76,6 +82,8 @@ module.exports = [
   },
   {
     slug: "collectly-jira",
+    searchTitle: "Collectly for Jira: Client Forms and Document Requests",
+    contentUpdated: "2026-12-19",
     name: "Collectly for Jira",
     family: "jira",
     label: "External requests",
@@ -102,6 +110,8 @@ module.exports = [
   },
   {
     slug: "cyclepulse",
+    searchTitle: "CyclePulse: Time in Status and Cycle Time for Jira",
+    contentUpdated: "2026-12-19",
     name: "CyclePulse",
     family: "jira",
     label: "Flow metrics",
@@ -127,6 +137,8 @@ module.exports = [
   },
   {
     slug: "domainguard",
+    searchTitle: "DomainGuard: Customer Domain Routing for Jira Service Management",
+    contentUpdated: "2026-12-19",
     name: "DomainGuard",
     family: "jira",
     label: "Service desk routing",
@@ -152,6 +164,8 @@ module.exports = [
   },
   {
     slug: "wishly",
+    searchTitle: "Wishly: Public Feedback Portal for Jira Product Discovery",
+    contentUpdated: "2026-12-19",
     name: "Wishly",
     family: "jira",
     label: "Product feedback",

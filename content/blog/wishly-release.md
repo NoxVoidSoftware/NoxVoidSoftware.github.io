@@ -1,8 +1,9 @@
 ---
 title: "Introducing Wishly: A Public Feedback Portal for Jira Product Discovery"
 seoTitle: "Wishly: Public Feedback Portal for Jira Product Discovery"
-description: "Customers vote on your Jira Product Discovery ideas without an Atlassian account. Votes and company counts land in JPD fields within seconds, and voters hear back when ideas ship."
+description: "Customers vote on your Jira Product Discovery ideas without an Atlassian account. Votes and company counts land in JPD fields, and voters hear back when ideas ship."
 date: "2026-12-18"
+updated: "2026-12-19"
 category: "Product Release"
 readTime: "5 min read"
 slug: "wishly-release"
@@ -10,7 +11,7 @@ slug: "wishly-release"
 
 Today we are excited to announce that **Wishly: Public Feedback Portal for Jira Product Discovery** is live on the [Atlassian Marketplace](https://marketplace.atlassian.com/apps/3839714471/wishly-public-feedback-portal-for-jira-product-discovery?tab=overview).
 
-Wishly gives your customers a branded place to vote on ideas, suggest new ones and follow your roadmap, without an Atlassian account. Every vote lands in your Jira Product Discovery (JPD) fields within seconds, so your team prioritizes with real customer demand, right where it already makes decisions.
+Wishly gives your customers a branded place to vote on ideas, suggest new ones and follow your roadmap, without an Atlassian account. Every vote lands in your Jira Product Discovery (JPD) fields, so your team prioritizes with real customer demand, right where it already makes decisions.
 
 ![Wishly public feedback portal](../assets/marketplace/wishly/screenshot-1-ideas.png)
 
@@ -35,7 +36,7 @@ Choose which JPD ideas are public, and Wishly publishes them to a portal with yo
 ![Idea page with team update and merged requests](../assets/marketplace/wishly/screenshot-2-idea.png)
 
 ### 2. Votes and Companies in Your JPD Fields
-Votes are written to ordinary JPD **Number** fields, typically within 5–10 seconds, ready for views, sorting and formulas. Wishly also counts the **companies** behind each idea, based on confirmed work email domains. Gmail-style public addresses are left out of company counts, so "10 companies" really means ten different customers.
+Votes are written to ordinary JPD **Number** fields, ready for views, sorting and formulas. Wishly also counts the **companies** behind each idea, based on confirmed work email domains. Gmail-style public addresses are left out of company counts, so "10 companies" really means ten different customers.
 
 ### 3. Suggestions You Moderate in Jira
 Customers can suggest new ideas, and Wishly shows similar existing ideas as they type, so they vote instead of creating duplicates. Suggestions wait in the **Wishly Inbox** inside Jira, where your team approves them as new JPD ideas, merges them into existing ones, or rejects them. Approved and merged suggestions add a "Customer feedback" comment to the JPD idea with the suggestion text and the company domain, never the person's email. Merged requests appear on the idea page as **Also requested as**.

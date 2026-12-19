@@ -30,23 +30,6 @@ function inheritPublicationMetadata(page, legacy, route) {
       /<meta name="(?:robots|google-site-verification)"[^>]*>/gi,
     ) || []),
   );
-  // Preserve structured data and social cards that were already public. The SEO audit is separate.
-  for (const match of legacy.matchAll(
-    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi,
-  )) {
-    JSON.parse(match[1]);
-    metadata.push(match[0]);
-  }
-  const ogImage = legacy.match(
-    /<meta property="og:image" content="([^"]*)"/i,
-  )?.[1];
-  const ogType =
-    legacy.match(/<meta property="og:type" content="([^"]*)"/i)?.[1] ||
-    "website";
-  const image = ogImage || `${BASE_URL}/assets/logo-512.png`;
-  metadata.push(
-    `<meta property="og:type" content="${esc(ogType)}"><meta property="og:image" content="${esc(image)}"><meta name="twitter:image" content="${esc(image)}">`,
-  );
   return page.replace(headMarker, () => metadata.join("\n"));
 }
 

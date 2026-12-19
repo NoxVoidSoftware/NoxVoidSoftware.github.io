@@ -6,7 +6,7 @@
   "title": "Wishly: Public Feedback Portal for Jira Product Discovery",
   "seo": {
     "title": "Wishly: Public Feedback Portal for Jira Discovery",
-    "description": "Public feedback portal & roadmap for Jira Product Discovery. Customers vote without an Atlassian account; votes sync to JPD fields in seconds.",
+    "description": "Public feedback portal & roadmap for Jira Product Discovery. Customers vote without an Atlassian account; votes sync to JPD fields.",
     "ogTitle": "Wishly: Public Feedback Portal & Roadmap for Jira Product Discovery",
     "ogDescription": "Public ideas board, roadmap and changelog for Jira Product Discovery. Customer votes sync into JPD fields. No Atlassian account needed to vote.",
     "ogImage": "assets/marketplace/wishly/banner.png",
@@ -17,10 +17,10 @@
     { "text": "Jira Product Discovery App", "tone": "indigo" },
     { "text": "Free for up to 10 users", "tone": "green" }
   ],
-  "lead": "Give your customers a public place to vote on ideas, suggest new ones, and follow your roadmap. Every vote lands in your Jira Product Discovery fields within seconds, so you prioritize with real demand, not guesses.",
+  "lead": "Give your customers a public place to vote on ideas, suggest new ones, and follow your roadmap. Every vote lands in your Jira Product Discovery fields, so you prioritize with real demand, not guesses.",
   "chips": [
     { "icon": "🗳️", "text": "**No Atlassian account** to vote" },
-    { "icon": "⚡", "text": "Votes in JPD **within seconds**" },
+    { "icon": "⚡", "text": "Vote counts in JPD fields" },
     { "icon": "🏢", "text": "**Private boards** for B2B" }
   ],
   "marketplace": {
@@ -80,7 +80,7 @@
       { "title": "Connect a JPD project", "text": "Install Wishly, pick your Jira Product Discovery project and the number field that should hold portal votes." },
       { "title": "Mark ideas public", "text": "Choose which ideas appear on the portal and how JPD statuses map to Under review, Planned, In progress and Shipped." },
       { "title": "Share the portal", "text": "Send customers the link or embed it on your site. They vote, suggest and subscribe without an Atlassian account." },
-      { "title": "Prioritize with real demand", "text": "Votes reach your JPD field within seconds. Moderate suggestions in the Wishly Inbox and let status emails tell voters what shipped." }
+      { "title": "Prioritize with real demand", "text": "Votes reach your JPD field. Moderate suggestions in the Wishly Inbox and let status emails tell voters what shipped." }
     ]
   },
   "trust": {
@@ -101,7 +101,7 @@
     { "label": "Platform", "value": "Jira Cloud + Jira Product Discovery" },
     { "label": "Architecture", "value": "Atlassian Forge + Cloudflare portal" },
     { "label": "Voter Sign-in", "value": "Email link, Google, GitHub" },
-    { "label": "Vote Sync", "value": "Within seconds" },
+    { "label": "Vote Sync", "value": "To JPD number fields" },
     { "label": "Availability", "value": "[On Atlassian Marketplace](https://marketplace.atlassian.com/apps/3839714471/wishly-public-feedback-portal-for-jira-product-discovery?tab=overview)", "accent": "green" }
   ],
   "knowledgeBase": "https://decorous-humerus-392.notion.site/Wishly-End-User-Knowledge-Base-421c1158ccb881dbb0ceffd36fe9b7c3",

@@ -34,6 +34,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Set up publication image tools
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image encoder
+        run: python -m pip install Pillow==12.2.0
+
       - name: Build Markdown articles, Blog & Sitemap
         run: npm run build
 
@@ -43,6 +50,7 @@ jobs:
           mkdir _site
           cp -r *.html blog assets styles.css robots.txt sitemap.xml llms.txt _site/
           node new-design/src/build.cjs _site
+          python new-design/verify-seo.py _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

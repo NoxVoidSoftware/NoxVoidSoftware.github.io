@@ -89,6 +89,7 @@ for (const file of files) {
     titleJson: toJsonLd(rawTitle),
     descriptionJson: toJsonLd(rawDescription),
     date,
+    modified: data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : String(data.updated || date),
     dateDisplay: formatDate(date),
     category: escapeHtml(data.category || 'General'),
     readTime: escapeHtml(data.readTime || '3 min read'),
@@ -501,8 +502,8 @@ const staticPages = [
   { url: 'cyclepulse-jira.html', source: 'content/apps/cyclepulse.json', priority: '0.8', changefreq: 'monthly' },
   { url: 'domainguard-jira.html', source: 'content/apps/domainguard.json', priority: '0.8', changefreq: 'monthly' },
   { url: 'wishly-jira.html', source: 'content/apps/wishly.json', priority: '0.8', changefreq: 'monthly' },
-  { url: 'blog.html', lastmod: articles[0]?.date || today, priority: '0.7', changefreq: 'weekly' },
-  { url: 'privacy.html', source: 'privacy.html', priority: '0.3', changefreq: 'yearly' },
+  { url: 'blog.html', lastmod: articles.map(a => a.modified).sort().at(-1) || today, priority: '0.7', changefreq: 'weekly' },
+  { url: 'privacy.html', lastmod: fs.readFileSync(path.join(ROOT_DIR, 'privacy.html'), 'utf8').match(/datetime="(\d{4}-\d{2}-\d{2})"/)?.[1], source: 'privacy.html', priority: '0.3', changefreq: 'yearly' },
   { url: 'privacy-collectly-jira.html', source: 'content/legal/collectly-jira/privacy.md', priority: '0.3', changefreq: 'yearly' },
   { url: 'security-collectly-jira.html', source: 'content/legal/collectly-jira/security.md', priority: '0.3', changefreq: 'yearly' },
   { url: 'terms-collectly-jira.html', source: 'content/legal/collectly-jira/terms.md', priority: '0.3', changefreq: 'yearly' },
@@ -520,16 +521,20 @@ const staticPages = [
   { url: 'terms-clientstatus-monday.html', source: 'content/legal/clientstatus-monday/terms.md', priority: '0.3', changefreq: 'yearly' },
 ];
 
+// The main site publishes the editorial catalog rather than the old standalone HTML.
+const publishedProducts = require('../new-design/src/catalog.js');
+const contentDates = new Map(publishedProducts.map(product => [product.canonical, product.contentUpdated]));
+contentDates.set('', publishedProducts.map(product => product.contentUpdated).sort().at(-1));
 const sitemapEntries = [
   ...staticPages.map(p => `  <url>
     <loc>${BASE_URL}/${p.url}</loc>
-    <lastmod>${p.lastmod || getLastMod(p.source)}</lastmod>
+    <lastmod>${contentDates.get(p.url) || p.lastmod || getLastMod(p.source)}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`),
   ...articles.map(art => `  <url>
     <loc>${BASE_URL}/blog/${art.slug}.html</loc>
-    <lastmod>${art.date}</lastmod>
+    <lastmod>${art.modified}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`)
@@ -563,13 +568,9 @@ fs.writeFileSync(path.join(ROOT_DIR, 'robots.txt'), robotsTxt, 'utf-8');
 console.log('Generated robots.txt.');
 
 // 6. Generate llms.txt (v2 machine-readable directory for AI search & developer agents)
-const appsDir = path.join(ROOT_DIR, 'content', 'apps');
-const jiraAppLines = fs.readdirSync(appsDir)
-  .filter(f => f.endsWith('.json'))
-  .sort()
-  .map(f => JSON.parse(fs.readFileSync(path.join(appsDir, f), 'utf-8')))
-  .filter(app => !app.legalOnly)
-  .map(app => `- [${app.title}](${BASE_URL}/${app.file}): ${app.seo.description}`);
+const directory = family => publishedProducts
+  .filter(p => p.family === family)
+  .map(p => `- [${p.name}](${BASE_URL}/${p.canonical}): ${p.short}`).join('\n');
 
 const blogLines = articles.map(
   art => `- [${art.rawTitle}](${BASE_URL}/blog/${art.slug}.html): ${art.rawDescription}`
@@ -577,17 +578,15 @@ const blogLines = articles.map(
 
 const llmsTxt = `# NoxVoid Software
 
-> Independent software studio building focused cloud SaaS platforms and 100% Forge-native Atlassian Jira Marketplace applications. Zero bloat, strict tenant isolation, and privacy-first architecture.
+> Independent software studio building cloud tools for client work and apps for the Atlassian Marketplace.
 
-## Atlassian Jira & JSM Apps (Runs on Atlassian Forge)
+## Atlassian Marketplace apps
 
-${jiraAppLines.join('\n')}
+${directory('jira')}
 
-## Cloud SaaS Platforms
+## Standalone cloud apps
 
-- [ClientStatus](${BASE_URL}/clientstatus.html): Lightweight tokenized client portals and milestone tracking powered by 2-way Google Sheets sync.
-- [Collectly](${BASE_URL}/collectly.html): Frictionless client document collection portals with automated reminders and 1-click ZIP exports.
-- [CaseForge](${BASE_URL}/caseforge.html): Legal document automation and matter pipeline OS for solo practitioners and small law firms.
+${directory('cloud')}
 
 ## Studio Blog & Engineering Notes
 

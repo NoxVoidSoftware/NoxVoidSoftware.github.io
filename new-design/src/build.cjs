@@ -2,6 +2,7 @@
 const fs = require("node:fs"),
   path = require("node:path");
 const matter = require("gray-matter");
+const { generateImages } = require("./publication.cjs");
 const { assets } = require("./assets.cjs");
 const { marked } = require("marked");
 const { buildLegalMarkdown } = require("../../scripts/lib/pages");
@@ -90,12 +91,15 @@ const articles = fs
   .readdirSync(src("content", "blog"))
   .filter((f) => f.endsWith(".md"))
   .map((f) => {
-    const { data } = matter(read(src("content", "blog", f)));
+    const { data, content } = matter(read(src("content", "blog", f)));
     const slug = data.slug || f.slice(0, -3);
     return {
       slug,
       date: iso(data.date),
       title: dash(data.title),
+      searchTitle: dash(data.seoTitle || data.title) + (data.category === "Product Release" ? " - Release Notes" : ""),
+      cover: content.match(/!\[[^\]]*\]\(\.\.\/(assets\/[\w./-]+)\)/)?.[1],
+      modified: iso(data.updated || data.date),
       description: dash(data.description),
       category: dash(data.category),
       readTime: dash(data.readTime),
@@ -142,6 +146,7 @@ for (const a of articles) {
     a.canonical,
     readingPage({
       ...a,
+      facts: { article: a, category: a.category, modified: a.modified },
       crumb: [journalHref, "Studio journal"],
       kicker: a.category,
       metadata: a.readTime,
@@ -170,6 +175,7 @@ publish(
     description:
       "How NoxVoid Software handles personal data and cookies on its website.",
     kicker: "Studio policy",
+    facts: { category: "Studio policy", modified: updated },
     crumb: [home(), "Studio home"],
     date: updated,
     updated: true,
@@ -188,6 +194,7 @@ publish(
     title: dash(guideBody[1]),
     description: "Set up the ClientStatus client portal on a monday.com board.",
     kicker: "Integration guide",
+    facts: { category: "Integration guide" },
     crumb: [productHref(products[0]), products[0].name],
     html: prose(guideBody[2], guideFile, routes),
   }),
@@ -242,6 +249,7 @@ for (const [previewFile, canonicalFile] of aliases) {
     redirectPage(canonicalFile, assetHref("redirect.js")),
   );
 }
+generateImages(root, output);
 const sitemap = read(path.join(output, "sitemap.xml"));
 if (!sitemap.includes(`<loc>${BASE_URL}/</loc>`))
   throw Error("Missing homepage in sitemap");
