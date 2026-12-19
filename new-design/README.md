@@ -1,6 +1,6 @@
 # Studio design preview
 
-A parallel static site at `/new-design/`, never a redirect or experiment assignment. Current public pages, the sitemap, policy source text and their URLs stay unchanged. There are no tracking scripts or runtime dependencies in the preview.
+A parallel static site at `/new-design/`, never a redirect or experiment assignment. Current public pages, the sitemap, policy source text and their URLs stay unchanged. There are no tracking scripts or external JavaScript dependencies. A small preview-only script sends the support form to the same relay as the current site.
 
 ## Build
 
@@ -8,9 +8,9 @@ From the repository root, run `npm ci`, `npm run build`, and `node new-design/sr
 
 ## Where to edit
 
-- `src/catalog.js` is the preview catalog. Both the index cards and every product detail page use the same record; there are no per-product HTML files to hand-edit. Jira icons and documentation links come from the existing `content/apps` records. Plan limits are deliberately linked, not duplicated.
+- `src/catalog.js` is the preview catalog. Both the index cards and every product detail page use the same record; there are no per-product HTML files to hand-edit. Jira icons and documentation links come from the existing `content/apps` records. Plan limits are deliberately linked, not duplicated. `src/details.json` holds product-specific examples and setup steps; Jira capability details are selected from the existing product files.
 - `src/views.cjs` contains the home, detail, journal, and policy layouts. `src/components.cjs` owns the shared shell, cards, buttons, and links.
-- The journal reads all existing article frontmatter in `content/blog` and links to the original articles. The 15 product and integration policy previews read the original Markdown through the production include/numbering helper. Only displayed long dashes are normalized; link destinations do not change.
+- The journal reads the existing article frontmatter in `content/blog` and wraps the canonical build output in the preview reading layout. The 15 app/integration policies use the production Markdown include helper; website privacy and the existing monday.com instructions use the same reading layout and reuse their source bodies. Displayed long dashes are normalized, and links to represented first-party pages use their preview counterparts.
 - `assets` contains the responsive stylesheet and studio illustration. The header uses the established site logo.
 
-Promoting this design to the root, redesigning full journal articles and changing legal or pricing policy are separate decisions.
+Promoting this design to the root, changing legal or pricing policy are separate decisions.

@@ -1,0 +1,186 @@
+{
+  "clientstatus": {
+    "platform": "Standalone web app",
+    "privacy": "https://clientstatus.cloud/en/privacy",
+    "scenarios": [
+      [
+        "Agency handoff",
+        "Give a client the same order link throughout a project. Mark a milestone complete and the client can check what comes next without a status email."
+      ],
+      [
+        "Order tracking",
+        "Publish customer-visible stages and dated updates without exposing your internal sheet."
+      ]
+    ],
+    "capabilities": [
+      [
+        "Milestones and updates",
+        "Give each order a timeline and add timestamped notes so a client can understand why the status changed."
+      ],
+      [
+        "Google Sheets connection",
+        "On Starter and above, make changes in either ClientStatus or your connected Google Sheet. Check current plan details before setting up the sync."
+      ],
+      [
+        "Deliverables",
+        "Share completed files and supporting materials from the order’s status page."
+      ]
+    ],
+    "setup": [
+      "Create a workspace and add an order or connect your Google Sheet on a plan that supports sync.",
+      "Set the milestones and decide which progress information the client should see.",
+      "Open the customer view and check it before you share the order link."
+    ]
+  },
+  "collectly": {
+    "platform": "Standalone web app",
+    "privacy": "https://collectly.cloud/privacy",
+    "scenarios": [
+      [
+        "Tax-season intake",
+        "Send a client one checklist for statements and receipts instead of a separate email for every missing item."
+      ],
+      [
+        "New client onboarding",
+        "Reuse the same intake template and still see the status of each customer’s request independently."
+      ]
+    ],
+    "capabilities": [
+      [
+        "Reusable checklists",
+        "Create a checklist with file requests and questions. Save reusable request templates for repeat workflows."
+      ],
+      [
+        "Reminders",
+        "Set up email reminders on requests instead of keeping a manual follow-up list."
+      ],
+      [
+        "Review and export",
+        "Preview submitted documents, check what’s missing and download the collection as a structured ZIP."
+      ]
+    ],
+    "setup": [
+      "Create a new request and add the documents or answers you need.",
+      "Copy the request link or send it to the client by email.",
+      "Review the submitted items and export the completed collection."
+    ]
+  },
+  "caseforge": {
+    "platform": "Standalone web app",
+    "scenarios": [
+      [
+        "Repeatable legal documents",
+        "For a new matter, enter names and addresses once, then use the same case information to prepare multiple documents."
+      ],
+      [
+        "Case follow-up",
+        "Keep documents and important dates with the matter rather than in a separate set of files."
+      ]
+    ],
+    "capabilities": [
+      [
+        "Case records",
+        "Keep contacts, deadlines and matter details in one record."
+      ],
+      [
+        "Template variables",
+        "Put client and case variables in a reusable template instead of replacing the same text by hand."
+      ],
+      [
+        "DOCX and PDF",
+        "Generate a DOCX for review and editing, or a PDF when you need the finished document."
+      ]
+    ],
+    "setup": [
+      "Create a case and enter the facts that repeat across your documents.",
+      "Set up a template and map the fields to the case details.",
+      "Generate a sample document and review it before using it."
+    ]
+  },
+  "collectly-jira": {
+    "platform": "Jira Cloud",
+    "scenarios": [
+      [
+        "Onboarding in Jira",
+        "Open a client onboarding issue, request proof of identity and the signed agreement, then approve each submission without leaving the issue."
+      ],
+      [
+        "Accounting intake",
+        "Request statements, invoice copies and clarifying answers as a single submission."
+      ]
+    ],
+    "featureIndex": [0, 1, 2],
+    "setup": [
+      "Install the app on your Jira Cloud site as an administrator.",
+      "Open a Jira issue, choose the Collectly panel and build the request or select a template.",
+      "Send the form link. Review each answer or file in Jira and request corrections only where needed."
+    ]
+  },
+  "cyclepulse": {
+    "platform": "Jira Cloud",
+    "scenarios": [
+      [
+        "Find the review queue",
+        "Look at Time in Status for one sprint and compare review time against development time to see where work tends to wait."
+      ],
+      [
+        "Weekly delivery reporting",
+        "Export lead and cycle time to XLSX or CSV for a recurring workflow review."
+      ]
+    ],
+    "featureIndex": [0, 1, 2, 5],
+    "setup": [
+      "Install CyclePulse on Jira Cloud and open a team project.",
+      "Set its work calendar before interpreting elapsed times; choose the relevant time zone, working days and hours.",
+      "Run the report for the issues you want to compare, then drill down or export the result."
+    ]
+  },
+  "domainguard": {
+    "platform": "Jira Service Management Cloud",
+    "scenarios": [
+      [
+        "Route a business customer",
+        "Map acme.com to the Acme organization so a new customer from that domain lands in the right place."
+      ],
+      [
+        "Handle a public email address",
+        "Keep a freemail or unmapped request out of the wrong organization while an agent reviews it."
+      ]
+    ],
+    "featureIndex": [1, 3, 4],
+    "setup": [
+      "Install the app on your Jira Service Management site as an administrator.",
+      "Create a domain-to-organization rule and decide how to handle unknown domains.",
+      "Check a controlled test request and sync existing customers only when the mapping looks right."
+    ],
+    "screenshot": {
+      "path": "assets/marketplace/domainguard/screenshot-1-rules.png",
+      "alt": "DomainGuard Rules dashboard showing organization domain mappings and routing controls",
+      "caption": "DomainGuard’s rules dashboard on the Jira Service Management app."
+    }
+  },
+  "wishly": {
+    "platform": "Jira Product Discovery",
+    "scenarios": [
+      [
+        "Collect evidence for a roadmap decision",
+        "Publish a proposed feature to the portal and compare customer votes and company counts in your Jira Product Discovery project."
+      ],
+      [
+        "Triage new requests",
+        "Let customers suggest ideas in the portal, then approve, merge or reject the submissions before they go public."
+      ]
+    ],
+    "featureIndex": [1, 4, 5],
+    "setup": [
+      "Install Wishly on the Jira site and select a Jira Product Discovery project.",
+      "Map the portal’s numeric vote field in Jira, then mark the ideas you want customers to see.",
+      "Copy or embed the portal link. Review incoming ideas and the votes that sync back."
+    ],
+    "screenshot": {
+      "path": "assets/marketplace/wishly/screenshot-1-ideas.png",
+      "alt": "Wishly public portal showing ideas and vote counts",
+      "caption": "The customer-facing Wishly feedback portal."
+    }
+  }
+}
