@@ -42,6 +42,7 @@ jobs:
         run: |
           mkdir _site
           cp -r *.html blog assets styles.css robots.txt sitemap.xml llms.txt _site/
+          node new-design/src/build.cjs _site/new-design
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -478,4 +478,4 @@ function buildAppPages(rootDir) {
   return generated;
 }
 
-module.exports = { buildAppPages };
+module.exports = { buildAppPages, buildLegalMarkdown };
