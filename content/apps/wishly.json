@@ -29,7 +29,7 @@
   },
   "overview": {
     "heading": "Customer Demand, Inside Jira Product Discovery",
-    "text": "Jira Product Discovery is where your team decides what to build, but your customers can't see it or vote in it without a Jira seat. Wishly publishes the ideas you choose to a branded portal. Customers vote, suggest and subscribe; your team moderates suggestions inside Jira and sees the vote counts in ordinary JPD number fields, ready for views, formulas and sorting."
+    "text": "Jira Product Discovery lets you publish read-only views to customers without an Atlassian account, but public viewers cannot vote or submit new ideas. Wishly publishes the ideas you choose to a branded portal. Customers vote, suggest and subscribe; your team moderates suggestions inside Jira and sees the vote counts in ordinary JPD number fields, ready for views, formulas and sorting."
   },
   "highlights": [
     {
