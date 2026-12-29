@@ -13,9 +13,9 @@
   },
   "icon": "assets/apps/collectly-jira.svg",
   "badges": [
-    { "text": "Atlassian Forge App • v3.0.0", "tone": "indigo" },
+    { "text": "Atlassian Forge App", "tone": "indigo" },
     { "text": "Free Plan Available", "tone": "green" },
-    { "text": "Major 3.0 Release", "tone": "blue" }
+    { "text": "Client Document Workflows", "tone": "blue" }
   ],
   "lead": "Send clients a secure form for documents and answers, no Jira license needed. Review every answer, approve or request fixes, and let automated reminders chase the rest right inside Jira.",
   "chips": [
@@ -34,7 +34,7 @@
   ],
   "overview": {
     "heading": "Stop Chasing Clients over Email for Documents & Answers",
-    "text": "Chasing clients, contractors, and external vendors for files and missing information is one of the biggest time sinks in project delivery. Collectly 3.0 turns document requests into interactive client forms linked directly to Jira work items, showing your team in real time what has arrived, what is approved, and what is still missing."
+    "text": "Chasing clients, contractors, and external vendors for files and missing information is one of the biggest time sinks in project delivery. Collectly turns document requests into interactive client forms linked directly to Jira work items, showing your team in real time what has arrived, what is approved, and what is still missing."
   },
   "highlights": [
     {
@@ -123,8 +123,7 @@
   },
   "specs": [
     { "label": "App ID", "value": "2837900681" },
-    { "label": "Version", "value": "3.0.0 (Latest)", "accent": "accent" },
-    { "label": "Release Date", "value": "Nov 16, 2026" },
+    { "label": "Version", "value": "[Current release on Marketplace](https://marketplace.atlassian.com/apps/2837900681/collectly-client-forms-document-requests-for-jira?hosting=cloud&tab=overview)", "accent": "accent" },
     { "label": "Platform", "value": "Jira Cloud" },
     { "label": "Architecture", "value": "Atlassian Forge" },
     { "label": "Pricing", "value": "Free plan · [Paid via Atlassian](https://marketplace.atlassian.com/apps/2837900681/collectly-client-forms-document-requests-for-jira?hosting=cloud&tab=pricing)" },
